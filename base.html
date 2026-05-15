@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Букинистический магазин</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="brand">
+                <div class="brand-logo">📚</div>
+                <div class="brand-title">
+                    <h1>Букинистический магазин</h1>
+                    <p id="currentThemeLabel">Светлая</p>
+                </div>
+            </div>
+
+            <nav class="nav">
+                <a href="{{ url_for('index') }}">Главная</a>
+                <a href="{{ url_for('catalog') }}">Каталог</a>
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('my_profile') }}">Кабинет</a>
+                    <a href="{{ url_for('logout') }}">Выход</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Вход</a>
+                    <a href="{{ url_for('register') }}">Регистрация</a>
+                {% endif %}
+                <button id="settingsBtn" class="gear" type="button">⚙</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="settings-panel" id="settingsPanel">
+        <h3>Настройки</h3>
+
+        <div class="setting-line">
+            <span>Светлая тема</span>
+            <button class="btn btn-secondary btn-sm" type="button" data-theme="light">Выбрать</button>
+        </div>
+
+        <div class="setting-line">
+            <span>Тёмная тема</span>
+            <button class="btn btn-secondary btn-sm" type="button" data-theme="dark">Выбрать</button>
+        </div>
+
+        <div class="setting-line">
+            <span>Бумажная тема</span>
+            <button class="btn btn-secondary btn-sm" type="button" data-theme="paper">Выбрать</button>
+        </div>
+
+        <div class="setting-line">
+            <span>Плотный режим</span>
+            <button class="toggle" id="densityToggle" type="button"></button>
+        </div>
+
+        <div class="setting-line">
+            <span>Анимации</span>
+            <button class="toggle on" id="animToggle" type="button"></button>
+        </div>
+
+        <div class="setting-line">
+            <span>Уведомления</span>
+            <button class="toggle on" id="notifyToggle" type="button"></button>
+        </div>
+    </div>
+
+    <main class="main container">
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-box">
+                {% for message in messages %}
+                    <div class="flash-message">{{ message|safe }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% endwith %}
+
+        <div id="notifyToast" class="toast">Новые настройки применены</div>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            &copy; 2026 Букинистический магазин
+        </div>
+    </footer>
+</body>
+</html>

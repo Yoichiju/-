@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h2>Букинистический магазин нового поколения</h2>
+    <p>
+        Редкие издания, классика, фантастика, детективы и философия — всё в одном каталоге.
+        Используй поиск, фильтры, избранное и настройки оформления.
+    </p>
+
+    <div class="badges">
+        <span class="badge">58 книг</span>
+        <span class="badge">Активные предложения</span>
+        <span class="badge">Избранное</span>
+        <span class="badge">Темы оформления</span>
+        <span class="badge">Настройки ⚙</span>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>{{ stats_books }}</h3>
+        <p>Книг в каталоге</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ stats_offers }}</h3>
+        <p>Активных предложений</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ stats_orders }}</h3>
+        <p>Заказов</p>
+    </div>
+</div>
+
+<div class="section-title">
+    <h2>Поиск и фильтры</h2>
+    <span>Найди нужную книгу за секунды</span>
+</div>
+
+<div class="toolbar">
+    <input id="searchInput" class="searchbox" type="text" placeholder="Поиск по названию или автору">
+    <select id="genreSelect" class="selectbox">
+        <option value="all">Все жанры</option>
+        <option value="классика">Классика</option>
+        <option value="фантастика">Фантастика</option>
+        <option value="детектив">Детектив</option>
+        <option value="философия">Философия</option>
+        <option value="поэзия">Поэзия</option>
+        <option value="фэнтези">Фэнтези</option>
+        <option value="антиутопия">Антиутопия</option>
+        <option value="сатира">Сатира</option>
+        <option value="ужасы">Ужасы</option>
+        <option value="детская">Детская</option>
+    </select>
+    <select id="yearSelect" class="selectbox">
+        <option value="all">Любой год</option>
+        <option value="1900">до 1900</option>
+        <option value="1950">до 1950</option>
+        <option value="2000">до 2000</option>
+    </select>
+</div>
+
+<div class="section-title">
+    <h2>Каталог книг</h2>
+    <span>Карточки можно искать, фильтровать и добавлять в избранное</span>
+</div>
+
+<div class="book-grid">
+    {% for entry in books_with_offers %}
+    <article class="book-card"
+             data-title="{{ entry.book.title }}"
+             data-author="{{ entry.book.author }}"
+             data-genre="{{ entry.book.genre if entry.book.genre else 'классика' }}"
+             data-year="{{ entry.book.year }}">
+        <div class="book-cover"></div>
+        <div class="book-body">
+            <div class="price-row">
+                <h3 class="book-title">{{ entry.book.title }}</h3>
+                <button class="btn btn-outline btn-sm" type="button" data-fav="{{ entry.book.id }}">♡</button>
+            </div>
+
+            <div class="book-meta">
+                <div><b>Автор:</b> {{ entry.book.author }}</div>
+                <div><b>Год:</b> {{ entry.book.year }}</div>
+                <div><b>Жанр:</b> {{ entry.book.genre if entry.book.genre else 'Классика' }}</div>
+                <div><b>Состояние:</b> {{ entry.book.condition }}</div>
+            </div>
+
+            <p>{{ entry.book.description }}</p>
+
+            <div class="price-row">
+                <span class="price">от {{ entry.offers[0].price }} ₽</span>
+                <a href="{{ url_for('book_detail', book_id=entry.book.id) }}" class="btn btn-primary btn-sm">Открыть</a>
+            </div>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+
+{% if not books_with_offers %}
+<p>Пока нет активных предложений.</p>
+{% endif %}
+{% endblock %}

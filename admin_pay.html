@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Выплата продавцу</h2>
+<p><b>Имя продавца:</b> {{ seller.name }}</p>
+<p><b>Email:</b> {{ seller.email }}</p>
+<p><b>Текущий баланс:</b> {{ seller.balance }} ₽</p>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+
+    <div class="form-group">
+        {{ form.amount.label(class="form-label") }}
+        {{ form.amount(class="form-input") }}
+    </div>
+
+    {{ form.submit(class="btn btn-primary btn-full") }}
+</form>
+{% endblock %}

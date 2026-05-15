@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>👤 Личный кабинет — {{ user.name }}</h2>
+<p><b>Email:</b> {{ user.email }}</p>
+<p><b>Телефон:</b> {{ user.phone or 'Не указан' }}</p>
+<p><b>Адрес:</b> {{ user.address or 'Не указан' }}</p>
+
+{% if user.role == 'seller' %}
+    <h3>📢 Мои предложения</h3>
+    <div class="seller-offers-grid">
+        {% for offer in offers %}
+        <div class="offer-card">
+            <b>Книга:</b> {{ find_book_by_id(offer.book_id).title }}<br>
+            <b>Автор:</b> {{ find_book_by_id(offer.book_id).author }}<br>
+            <b>Цена:</b> {{ offer.price }} ₽<br>
+            <b>Кол‑во:</b> {{ offer.quantity }}
+        </div>
+        {% endfor %}
+    </div>
+
+    <h3>💰 Мой баланс и выплаты</h3>
+    <p><b>Баланс:</b> {{ user.balance }} ₽</p>
+    {% if payments %}
+        <ul class="payments-list">
+            {% for p in payments %}
+            <li class="payment-item">
+                <b>Сумма:</b> {{ p.amount }} ₽
+                <b>Дата:</b> {{ p.created_at.strftime('%d.%m.%Y') }}
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Выплат еще не было.</p>
+    {% endif %}
+
+{% else %}
+    <h3>🧾 Мои заказы</h3>
+    {% if orders %}
+        <ul class="orders-list">
+            {% for o in orders %}
+            <li class="order-item">
+                <b>Заказ №</b> {{ o.id }}
+                <b>Сумма:</b> {{ o.total_price }} ₽
+                <b>Дата:</b> {{ o.created_at.strftime('%d.%m.%Y %H:%M') }}
+                <a href="{{ url_for('order_detail', order_id=o.id) }}" class="btn btn-sm">Детали</a>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Заказов пока нет.</p>
+    {% endif %}
+
+    <h3>🔔 Уведомления</h3>
+    {% if notifications %}
+        <ul class="notifications-list">
+            {% for n in notifications %}
+            <li class="notification-item">
+                <span class="notification-time">{{ n.created_at.strftime('%d.%m %H:%M') }}</span>
+                <span class="notification-message">{{ n.message|safe }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Уведомлений нет.</p>
+    {% endif %}
+{% endif %}
+{% endblock %}

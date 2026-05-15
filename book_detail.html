@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>{{ book.title }}</h2>
+<p><b>Автор:</b> {{ book.author }}</p>
+<p><b>Год:</b> {{ book.year or 'Нет данных' }}</p>
+<p><b>Издательство:</b> {{ book.publisher or 'Не указано' }}</p>
+<p><b>Состояние:</b> {{ book.condition }}</p>
+{% if book.isbn %}
+    <p><b>ISBN:</b> {{ book.isbn }}</p>
+{% endif %}
+
+<p><b>Описание:</b> {{ book.description }}</p>
+
+<h3>Доступные предложения</h3>
+<ul class="offers-list">
+    {% for offer in offers %}
+    <li class="offer-item">
+        <b>Цена:</b> {{ offer.price }} ₽
+        <b>Количество:</b> {{ offer.quantity }}
+        {% if current_user.is_authenticated and current_user.role == 'buyer' %}
+            <a href="{{ url_for('create_order', offer_id=offer.id) }}" class="btn btn-sm">Заказать</a>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+
+{% if not offers %}
+    <p>Предложения по этой книге отсутствуют.</p>
+{% endif %}
+{% endblock %}

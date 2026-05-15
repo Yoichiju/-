@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Оформление заказа</h2>
+<p><b>Книга:</b> {{ book.title }} ({{ book.author }})</p>
+<p><b>Цена единицы:</b> {{ offer.price }} ₽</p>
+<p><b>Доступно:</b> {{ offer.quantity }} экз.</p>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+
+    <div class="form-group">
+        {{ form.quantity.label(class="form-label") }}
+        {{ form.quantity(class="form-input") }}
+    </div>
+
+    {{ form.submit(class="btn btn-primary btn-full") }}
+</form>
+{% endblock %}
